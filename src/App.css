@@ -1,3 +1,6 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 * {
   margin: 0;
   padding: 0;
@@ -5,111 +8,199 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f4f5fb;
-  color: #222;
+  font-family: 'Inter', sans-serif;
+  background: #f5f4fb;
+  color: #20203a;
 }
 
+/* Header */
 header {
-  background: #17172e;
+  background: linear-gradient(120deg, #17172e, #30205c);
   color: white;
-  padding: 20px 40px;
+  padding: 22px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  box-shadow: 0 4px 20px rgba(30, 20, 70, 0.15);
 }
 
 header h2 {
-  color: #a78bfa;
+  color: #b69aff;
+  font-size: 26px;
+  font-weight: 800;
 }
 
 header p {
-  color: #ccc;
+  color: #ddd6f5;
+  font-size: 14px;
 }
 
+/* Main Dashboard */
 main {
-  max-width: 1000px;
-  margin: 60px auto;
-  padding: 30px;
-  min-height: 65vh;
+  max-width: 1150px;
+  margin: 45px auto;
+  padding: 20px;
+  min-height: 75vh;
 }
 
 main h1 {
-  font-size: 30px;
-  margin-bottom: 12px;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #211b3d;
 }
 
-main p {
-  color: #666;
+main > p {
+  color: #77738b;
+  margin-bottom: 30px;
+  font-size: 15px;
 }
 
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #777;
-}
-
+/* Cards */
 .form-container {
-  background: white;
-  max-width: 600px;
-  margin: 35px auto;
+  background: #ffffff;
+  max-width: 100%;
+  margin: 25px 0;
   padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-}
-
-.form-container label {
-  display: block;
-  margin: 18px 0 8px;
-  font-weight: bold;
-}
-
-.form-container input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 16px;
+  border-radius: 18px;
+  border: 1px solid #ebe7f5;
+  box-shadow: 0 8px 30px rgba(49, 35, 92, 0.06);
 }
 
 .form-container h3 {
-  margin: 25px 0 15px;
+  color: #292044;
+  font-size: 19px;
+  margin: 15px 0;
+  font-weight: 700;
 }
 
+.form-container p {
+  color: #77738b;
+  font-size: 14px;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+/* Labels */
+.form-container label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #39314f;
+}
+
+/* Inputs */
+.form-container input,
+.form-container select {
+  width: 100%;
+  padding: 13px 15px;
+  margin: 5px 0 12px;
+  border: 1px solid #ded8ed;
+  border-radius: 9px;
+  background: #fcfbff;
+  color: #292044;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-container input:focus,
+.form-container select:focus {
+  border-color: #8661e9;
+  box-shadow: 0 0 0 3px rgba(134, 97, 233, 0.12);
+}
+
+/* Buttons */
 .form-container button {
-  padding: 12px 20px;
-  margin: 5px;
+  padding: 12px 19px;
+  margin: 8px 6px 8px 0;
   border: none;
-  border-radius: 6px;
+  border-radius: 9px;
   background: #7651db;
   color: white;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  font-size: 15px;
+  transition: 0.25s;
 }
 
 .form-container button:hover {
   background: #5d3bb5;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(118, 81, 219, 0.2);
 }
 
-table {
+/* Tables */
+.form-container table {
   width: 100%;
-  margin-top: 20px;
+  margin: 20px 0;
   border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 10px;
   background: white;
 }
 
-th,
-td {
-  padding: 12px;
-  border: 1px solid #ddd;
+.form-container th,
+.form-container td {
+  padding: 15px;
+  border-bottom: 1px solid #eeeaf5;
   text-align: left;
+  font-size: 14px;
 }
 
-th {
-  background: #17172e;
+.form-container th {
+  background: #292044;
   color: white;
+  font-weight: 600;
 }
 
-td button {
-  margin: 3px;
+.form-container tr:hover td {
+  background: #f8f5ff;
+}
+
+/* History */
+.form-container table + button {
+  margin-bottom: 25px;
+}
+
+/* Footer */
+footer {
+  background: #17172e;
+  color: #c8c3d8;
+  text-align: center;
+  padding: 22px;
+  font-size: 13px;
+  margin-top: 40px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  header {
+    padding: 18px 20px;
+  }
+
+  main {
+    margin: 20px auto;
+    padding: 15px;
+  }
+
+  main h1 {
+    font-size: 25px;
+  }
+
+  .form-container {
+    padding: 18px;
+  }
+
+  .form-container th,
+  .form-container td {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .form-container button {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
 }
