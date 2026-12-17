@@ -18,6 +18,22 @@ function App() {
     setTopicList(updatedTopics);
   };
 
+  const handleDelete = (index) => {
+    const updatedTopics = [...uploadedTopics];
+    updatedTopics.splice(index, 1);
+    setUploadedTopics(updatedTopics);
+  };
+
+  const handleEdit = (index) => {
+    const newTopic = prompt("Enter updated topic:");
+
+    if (newTopic && newTopic.trim() !== "") {
+      const updatedTopics = [...uploadedTopics];
+      updatedTopics[index] = newTopic;
+      setUploadedTopics(updatedTopics);
+    }
+  };
+
   const handleSave = () => {
     if (days <= 0 || topics <= 0) {
       alert("Please enter valid topics and days!");
@@ -66,7 +82,19 @@ function App() {
         .map((row) => row[0])
         .filter((topic) => String(topic).trim() !== "");
 
+      if (topics.length === 0) {
+        alert("No topics found in file!");
+        return;
+      }
+
+      if (topics.length !== days) {
+        alert("Number of topics and days must match!");
+        return;
+      }
+
       setUploadedTopics(topics);
+
+      alert("File uploaded successfully!");
     };
 
     reader.readAsArrayBuffer(file);
@@ -116,12 +144,24 @@ function App() {
               <h3>Enter Your Topics</h3>
 
               {topicList.map((topic, index) => (
-                <input
-                  key={index}
-                  value={topic}
-                  onChange={(e) => handleTopicChange(index, e.target.value)}
-                  placeholder={`Enter Topic ${index + 1}`}
-                />
+                <div key={index}>
+                  <input
+                    value={topic}
+                    onChange={(e) => handleTopicChange(index, e.target.value)}
+                    placeholder={`Enter Topic ${index + 1}`}
+                  />
+
+                  <button
+                    onClick={() => {
+                      const updatedTopics = [...topicList];
+                      updatedTopics.splice(index, 1);
+                      setTopicList(updatedTopics);
+                      setTopics(updatedTopics.length);
+                    }}
+                  >
+                    Delete
+                  </button>
+                </div>
               ))}
 
               <button onClick={handleSave}>Save Topics</button>
@@ -140,11 +180,31 @@ function App() {
 
               <h3>Uploaded Topics</h3>
 
-              {uploadedTopics.map((topic, index) => (
-                <p key={index}>
-                  {index + 1}. {topic}
-                </p>
-              ))}
+              <table>
+                <thead>
+                  <tr>
+                    <th>Day</th>
+                    <th>Topic</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {uploadedTopics.map((topic, index) => (
+                    <tr key={index}>
+                      <td>{index + 1}</td>
+                      <td>{topic}</td>
+                      <td>
+                        <button onClick={() => handleEdit(index)}>Edit</button>
+
+                        <button onClick={() => handleDelete(index)}>
+                          Delete
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           )}
         </div>
