@@ -48,3 +48,45 @@ footer {
   padding: 20px;
   color: #777;
 }
+
+.form-container {
+  background: white;
+  max-width: 600px;
+  margin: 35px auto;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.form-container label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: bold;
+}
+
+.form-container input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.form-container h3 {
+  margin: 25px 0 15px;
+}
+
+.form-container button {
+  padding: 12px 20px;
+  margin: 5px;
+  border: none;
+  border-radius: 6px;
+  background: #7651db;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.form-container button:hover {
+  background: #5d3bb5;
+}
