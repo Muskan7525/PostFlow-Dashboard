@@ -1,14 +1,76 @@
 // npm run dev , code .  in terminal
-
+import * as XLSX from "xlsx";
 import { useState } from "react";
 import "./App.css";
 import Header from "./component/Header";
 import Footer from "./component/Footer";
 
 function App() {
+  const [uploadedTopics, setUploadedTopics] = useState([]);
   const [topics, setTopics] = useState(1);
   const [days, setDays] = useState(1);
   const [method, setMethod] = useState("");
+  const [topicList, setTopicList] = useState([""]);
+
+  const handleTopicChange = (index, value) => {
+    const updatedTopics = [...topicList];
+    updatedTopics[index] = value;
+    setTopicList(updatedTopics);
+  };
+
+  const handleSave = () => {
+    if (days <= 0 || topics <= 0) {
+      alert("Please enter valid topics and days!");
+      return;
+    }
+
+    const validTopics = topicList.filter((topic) => topic.trim() !== "");
+
+    if (validTopics.length !== topics) {
+      alert("Please fill all topic fields!");
+      return;
+    }
+
+    if (validTopics.length !== days) {
+      alert("Number of topics and days must match!");
+      return;
+    }
+
+    alert("All topics saved successfully!");
+
+    console.log("Topics:", validTopics);
+    console.log("Days:", days);
+  };
+
+  const handleFileUpload = (e) => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = (event) => {
+      const data = new Uint8Array(event.target.result);
+
+      const workbook = XLSX.read(data, { type: "array" });
+
+      const sheet = workbook.Sheets[workbook.SheetNames[0]];
+
+      const rows = XLSX.utils.sheet_to_json(sheet, {
+        header: 1,
+        defval: "",
+      });
+
+      const topics = rows
+        .slice(1)
+        .map((row) => row[0])
+        .filter((topic) => String(topic).trim() !== "");
+
+      setUploadedTopics(topics);
+    };
+
+    reader.readAsArrayBuffer(file);
+  };
 
   return (
     <>
@@ -24,7 +86,13 @@ function App() {
             type="number"
             min="1"
             value={topics}
-            onChange={(e) => setTopics(Number(e.target.value))}
+            onChange={(e) => {
+              const value = Number(e.target.value);
+              setTopics(value);
+              setTopicList(
+                Array.from({ length: value }, (_, i) => topicList[i] || ""),
+              );
+            }}
           />
 
           <label>Number of Days</label>
@@ -47,20 +115,36 @@ function App() {
             <div>
               <h3>Enter Your Topics</h3>
 
-              {Array.from({ length: topics }, (_, index) => (
+              {topicList.map((topic, index) => (
                 <input
                   key={index}
-                  type="text"
+                  value={topic}
+                  onChange={(e) => handleTopicChange(index, e.target.value)}
                   placeholder={`Enter Topic ${index + 1}`}
                 />
               ))}
+
+              <button onClick={handleSave}>Save Topics</button>
             </div>
           )}
 
           {method === "upload" && (
             <div>
               <h3>Upload Your File</h3>
-              <input type="file" accept=".csv,.xlsx,.xls" />
+
+              <input
+                type="file"
+                accept=".csv,.xlsx,.xls"
+                onChange={handleFileUpload}
+              />
+
+              <h3>Uploaded Topics</h3>
+
+              {uploadedTopics.map((topic, index) => (
+                <p key={index}>
+                  {index + 1}. {topic}
+                </p>
+              ))}
             </div>
           )}
         </div>
