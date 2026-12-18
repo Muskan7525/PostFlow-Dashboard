@@ -5,6 +5,9 @@ import Header from "./component/Header";
 import Footer from "./component/Footer";
 
 function App() {
+  const [darkMode, setDarkMode] = useState(
+    () => localStorage.getItem("postflow-theme") === "dark",
+  );
   const [dailyTopics, setDailyTopics] = useState([""]);
   const [selectedDay, setSelectedDay] = useState("Day 1");
   const [savedDays, setSavedDays] = useState(() => {
@@ -20,6 +23,10 @@ function App() {
   useEffect(() => {
     localStorage.setItem("postflow-history", JSON.stringify(savedDays));
   }, [savedDays]);
+
+  useEffect(() => {
+    localStorage.setItem("postflow-theme", darkMode ? "dark" : "light");
+  }, [darkMode]);
 
   const handleTopicChange = (index, value) => {
     const updatedTopics = [...dailyTopics];
@@ -157,6 +164,39 @@ function App() {
 
     alert("Topics updated successfully!");
   };
+
+  const progress = (savedDays.length / 30) * 100;
+
+  const totalTopics = savedDays.reduce(
+    (total, item) => total + item.topics.length,
+    0,
+  );
+
+  const averageTopics =
+    savedDays.length > 0 ? (totalTopics / savedDays.length).toFixed(1) : 0;
+  const filteredDays = savedDays.filter((item) =>
+    item.topics.some((topic) =>
+      topic.toLowerCase().includes(searchTerm.toLowerCase()),
+    ),
+  );
+
+  const exportHistory = () => {
+    const worksheet = XLSX.utils.json_to_sheet(
+      savedDays.flatMap((item) =>
+        item.topics.map((topic, index) => ({
+          Day: item.day,
+          Date: item.date,
+          Topic_No: index + 1,
+          Topic: topic,
+        })),
+      ),
+    );
+
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "PostFlow History");
+
+    XLSX.writeFile(workbook, "PostFlow_History.xlsx");
+  };
   const deleteSavedDay = (id) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this day's topics?",
@@ -170,11 +210,48 @@ function App() {
   return (
     <>
       <Header />
+      <button onClick={() => setDarkMode(!darkMode)}>
+        {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
+      </button>
 
-      <main>
+      <main className={darkMode ? "dark-theme" : ""}>
         <h1>LinkedIn Automation Dashboard</h1>
         <p>Plan and manage your daily LinkedIn posts.</p>
 
+        {/* Dashboard Summary Cards */}
+        <div className="stats-container">
+          <div className="stat-card">
+            <p>Total Days</p>
+            <h2>{savedDays.length}</h2>
+          </div>
+
+          <div className="stat-card">
+            <p>Total Topics</p>
+            <h2>
+              {savedDays.reduce((total, item) => total + item.topics.length, 0)}
+            </h2>
+          </div>
+
+          <div className="stat-card">
+            <p>Daily Limit</p>
+            <h2>5 Topics</h2>
+          </div>
+        </div>
+
+        {/* Progress Bar */}
+        <div className="progress-section">
+          <h3>30 Days Progress</h3>
+          <p>{savedDays.length} / 30 Days Completed</p>
+
+          <div className="progress-bar">
+            <div
+              className="progress-fill"
+              style={{ width: `${progress}%` }}
+            ></div>
+          </div>
+        </div>
+
+        {/* Choose Input Method */}
         <div className="form-container">
           <h3>Choose Input Method</h3>
 
@@ -187,15 +264,14 @@ function App() {
           {method === "manual" && (
             <div>
               <h3>Enter Today's Topics</h3>
-              <label>Select Day</label>
 
+              <label>Select Day</label>
               <select
                 value={selectedDay}
                 onChange={(e) => setSelectedDay(e.target.value)}
               >
                 {Array.from({ length: 30 }, (_, i) => {
                   const day = `Day ${i + 1}`;
-
                   const isSaved = savedDays.some((item) => item.day === day);
 
                   return (
@@ -205,6 +281,7 @@ function App() {
                   );
                 })}
               </select>
+
               <p>Choose 1 to 5 topics according to your choice.</p>
 
               {dailyTopics.map((topic, index) => (
@@ -222,7 +299,6 @@ function App() {
               ))}
 
               <button onClick={addTopic}>+ Add Topic</button>
-
               <button onClick={saveTopics}>Save Today's Topics</button>
             </div>
           )}
@@ -251,13 +327,29 @@ function App() {
           )}
         </div>
 
+        {/* Daily Topics History */}
         <div className="form-container">
           <h3>Daily Topics History</h3>
 
-          {savedDays.length === 0 ? (
-            <p>No saved topics yet.</p>
+          <input
+            type="text"
+            placeholder="Search saved topics..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+
+          <button onClick={() => setSearchTerm("")}>Clear Search</button>
+
+          <button onClick={exportHistory}>📥 Export to Excel</button>
+
+          {filteredDays.length === 0 ? (
+            <p>
+              {savedDays.length === 0
+                ? "No saved topics yet."
+                : "No topics found! Try another search."}
+            </p>
           ) : (
-            savedDays.map((item) => (
+            filteredDays.map((item) => (
               <div key={item.id}>
                 <h3>
                   {item.day} - {item.date}
