@@ -1,7 +1,9 @@
+
 function Footer() {
   return (
-    <footer>
+    <footer className="app-footer">
       <p>© 2026 PostFlow Dashboard</p>
+      <span>Plan smarter. Create consistently.</span>
     </footer>
   );
 }
