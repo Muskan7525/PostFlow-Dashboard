@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import "./App.css";
 import { sendTopicsToN8n } from "./utils/api";
@@ -13,15 +12,9 @@ import useLocalStorage from "./hooks/useLocalStorage";
 import { exportTopics } from "./utils/excel";
 
 function App() {
-  const [darkMode, setDarkMode] = useLocalStorage(
-    "postflow-theme",
-    false
-  );
+  const [darkMode, setDarkMode] = useLocalStorage("postflow-theme", false);
 
-  const [savedDays, setSavedDays] = useLocalStorage(
-    "postflow-history",
-    []
-  );
+  const [savedDays, setSavedDays] = useLocalStorage("postflow-history", []);
 
   const [dailyTopics, setDailyTopics] = useState([""]);
   const [selectedDay, setSelectedDay] = useState("Day 1");
@@ -30,7 +23,7 @@ function App() {
 
   const totalTopics = savedDays.reduce(
     (total, item) => total + item.topics.length,
-    0
+    0,
   );
 
   const averageTopics = savedDays.length
@@ -39,10 +32,8 @@ function App() {
 
   const mostProductiveDay = savedDays.reduce(
     (best, current) =>
-      !best || current.topics.length > best.topics.length
-        ? current
-        : best,
-    null
+      !best || current.topics.length > best.topics.length ? current : best,
+    null,
   );
 
   const handleTopicChange = (index, value) => {
@@ -52,9 +43,7 @@ function App() {
     }
 
     setDailyTopics((previous) =>
-      previous.map((topic, i) =>
-        i === index ? value : topic
-      )
+      previous.map((topic, i) => (i === index ? value : topic)),
     );
   };
 
@@ -73,12 +62,10 @@ function App() {
       return;
     }
 
-    setDailyTopics((previous) =>
-      previous.filter((_, i) => i !== index)
-    );
+    setDailyTopics((previous) => previous.filter((_, i) => i !== index));
   };
 
-  const saveTopics = () => {
+  const saveTopics = async () => {
     const topics = dailyTopics.map((topic) => topic.trim());
 
     if (topics.some((topic) => !topic)) {
@@ -91,28 +78,34 @@ function App() {
       return;
     }
 
-    const newDay = {
-      id: Date.now(),
-      day: selectedDay,
-      date: new Date().toLocaleDateString("en-IN"),
-      topics,
-    };
+    try {
+      await sendTopicsToN8n(selectedDay, topics);
 
-    const updatedDays = [...savedDays, newDay];
-    setSavedDays(updatedDays);
-    setDailyTopics([""]);
+      const newDay = {
+        id: Date.now(),
+        day: selectedDay,
+        date: new Date().toLocaleDateString("en-IN"),
+        topics,
+      };
 
-    const nextDay = Array.from(
-      { length: 30 },
-      (_, i) => `Day ${i + 1}`
-    ).find(
-      (day) => !updatedDays.some((item) => item.day === day)
-    );
+      const updatedDays = [...savedDays, newDay];
+      setSavedDays(updatedDays);
+      setDailyTopics([""]);
 
-    if (nextDay) setSelectedDay(nextDay);
+      const nextDay = Array.from({ length: 30 }, (_, i) => `Day ${i + 1}`).find(
+        (day) => !updatedDays.some((item) => item.day === day),
+      );
 
-    alert("Topics saved successfully!");
+      if (nextDay) setSelectedDay(nextDay);
+
+      alert("Topics saved and sent to n8n successfully!");
+    } catch (error) {
+      console.error("PostFlow API Error:", error);
+      alert("Failed to connect with n8n. Please try again!");
+    }
   };
+
+  /////////////////////
 
   const editSavedDay = (id) => {
     const selected = savedDays.find((item) => item.id === id);
@@ -121,10 +114,7 @@ function App() {
     const updatedTopics = [...selected.topics];
 
     for (let i = 0; i < updatedTopics.length; i++) {
-      const value = window.prompt(
-        `Edit Topic ${i + 1}:`,
-        updatedTopics[i]
-      );
+      const value = window.prompt(`Edit Topic ${i + 1}:`, updatedTopics[i]);
 
       if (value === null) return;
 
@@ -138,19 +128,15 @@ function App() {
 
     setSavedDays((previous) =>
       previous.map((item) =>
-        item.id === id
-          ? { ...item, topics: updatedTopics }
-          : item
-      )
+        item.id === id ? { ...item, topics: updatedTopics } : item,
+      ),
     );
   };
 
   const deleteSavedDay = (id) => {
     if (!window.confirm("Delete this day's topics?")) return;
 
-    setSavedDays((previous) =>
-      previous.filter((item) => item.id !== id)
-    );
+    setSavedDays((previous) => previous.filter((item) => item.id !== id));
   };
 
   const handleExport = () => {
@@ -175,9 +161,7 @@ function App() {
         <section className="hero-section">
           <span className="hero-label">YOUR CONTENT WORKSPACE</span>
           <h1>LinkedIn Automation Dashboard</h1>
-          <p>
-            Plan your ideas, organize your content and stay consistent.
-          </p>
+          <p>Plan your ideas, organize your content and stay consistent.</p>
         </section>
 
         <section className="stats-container">
@@ -211,11 +195,7 @@ function App() {
 
           <StatCard
             title="Best Day"
-            value={
-              mostProductiveDay
-                ? mostProductiveDay.day
-                : "N/A"
-            }
+            value={mostProductiveDay ? mostProductiveDay.day : "N/A"}
             icon="🏆"
             description={
               mostProductiveDay
