@@ -17,6 +17,7 @@ function App() {
   const [savedDays, setSavedDays] = useLocalStorage("postflow-history", []);
 
   const [dailyTopics, setDailyTopics] = useState([""]);
+  const [isPosting, setIsPosting] = useState(false);
   const [selectedDay, setSelectedDay] = useState("Day 1");
   const [method, setMethod] = useState("manual");
   const [searchTerm, setSearchTerm] = useState("");
@@ -78,6 +79,7 @@ function App() {
       return;
     }
 
+    setIsPosting(true);
     try {
       await sendTopicsToN8n(selectedDay, topics);
 
@@ -98,10 +100,12 @@ function App() {
 
       if (nextDay) setSelectedDay(nextDay);
 
-      alert("Topics saved and sent to n8n successfully!");
+      alert("Topics successfully posted to LinkedIn! 🎉");
     } catch (error) {
       console.error("PostFlow API Error:", error);
       alert("Failed to connect with n8n. Please try again!");
+    } finally {
+      setIsPosting(false);
     }
   };
 
@@ -244,6 +248,7 @@ function App() {
           onDeleteTopic={deleteTopic}
           onSave={saveTopics}
           setDailyTopics={setDailyTopics}
+          isPosting={isPosting}
         />
 
         <TopicHistory

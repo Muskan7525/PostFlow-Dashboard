@@ -1,4 +1,3 @@
-
 import { importTopics } from "../utils/excel";
 
 function TopicForm({
@@ -12,6 +11,7 @@ function TopicForm({
   onDeleteTopic,
   onSave,
   setDailyTopics,
+  isPosting,
 }) {
   const handleUpload = (event) => {
     const file = event.target.files[0];
@@ -31,7 +31,7 @@ function TopicForm({
         setDailyTopics(topics);
         alert("Topics loaded successfully!");
       },
-      (message) => alert(message)
+      (message) => alert(message),
     );
 
     event.target.value = "";
@@ -72,9 +72,7 @@ function TopicForm({
           >
             {Array.from({ length: 30 }, (_, index) => {
               const day = `Day ${index + 1}`;
-              const isSaved = savedDays.some(
-                (item) => item.day === day
-              );
+              const isSaved = savedDays.some((item) => item.day === day);
 
               return (
                 <option key={day} value={day} disabled={isSaved}>
@@ -86,8 +84,8 @@ function TopicForm({
 
           <div className="topic-counter">
             <span>
-              {dailyTopics.filter((topic) => topic.trim()).length} / 5
-              Topics Added
+              {dailyTopics.filter((topic) => topic.trim()).length} / 5 Topics
+              Added
             </span>
             <span>{5 - dailyTopics.length} Fields Available</span>
           </div>
@@ -98,9 +96,7 @@ function TopicForm({
                 <label>Topic {index + 1}</label>
                 <input
                   value={topic}
-                  onChange={(e) =>
-                    onTopicChange(index, e.target.value)
-                  }
+                  onChange={(e) => onTopicChange(index, e.target.value)}
                   placeholder={`Enter topic ${index + 1}`}
                 />
               </div>
@@ -127,11 +123,9 @@ function TopicForm({
             <button
               className="primary-button"
               onClick={onSave}
-              disabled={dailyTopics.some(
-                (topic) => !topic.trim()
-              )}
+              disabled={dailyTopics.some((topic) => !topic.trim())}
             >
-              Save Today's Topics
+              {isPosting ? "Posting..." : "Save & Post to LinkedIn"}
             </button>
           </div>
         </>
@@ -141,11 +135,7 @@ function TopicForm({
           <h3>Upload your topics</h3>
           <p>Choose a CSV or Excel file containing up to 5 topics.</p>
 
-          <input
-            type="file"
-            accept=".csv,.xlsx,.xls"
-            onChange={handleUpload}
-          />
+          <input type="file" accept=".csv,.xlsx,.xls" onChange={handleUpload} />
 
           <div className="upload-preview">
             <strong>Topics Preview</strong>
@@ -164,7 +154,7 @@ function TopicForm({
               dailyTopics.some((topic) => !topic.trim())
             }
           >
-            Save Uploaded Topics
+            Save & Post to LinkedIn
           </button>
         </div>
       )}
