@@ -4,6 +4,10 @@ PostFlow is a React-based LinkedIn content management and automation dashboard t
 
 ## 🌐 Live Demo
 
+## 📸 Dashboard Preview
+
+![PostFlow Dashboard](screenshots/dashboard.png)
+
 [Open PostFlow Dashboard](https://postflow-app-teal.vercel.app/)
 
 ## ✨ Features
@@ -20,18 +24,18 @@ PostFlow is a React-based LinkedIn content management and automation dashboard t
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| React.js | Frontend development |
-| Vite | Development and build tool |
-| JavaScript | Application logic |
-| CSS | Styling and responsive design |
-| XLSX | Excel and CSV handling |
-| n8n | Workflow automation |
+| Technology    | Purpose                       |
+| ------------- | ----------------------------- |
+| React.js      | Frontend development          |
+| Vite          | Development and build tool    |
+| JavaScript    | Application logic             |
+| CSS           | Styling and responsive design |
+| XLSX          | Excel and CSV handling        |
+| n8n           | Workflow automation           |
 | Google Gemini | AI-powered content generation |
-| LinkedIn API | Publishing LinkedIn posts |
-| Vercel | Deployment |
-| Git & GitHub | Version control |
+| LinkedIn API  | Publishing LinkedIn posts     |
+| Vercel        | Deployment                    |
+| Git & GitHub  | Version control               |
 
 ## ⚙️ Run Locally
 
