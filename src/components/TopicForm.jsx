@@ -123,7 +123,8 @@ function TopicForm({
             <button
               className="primary-button"
               onClick={onSave}
-              disabled={dailyTopics.some((topic) => !topic.trim())}
+              disabled={isPosting || dailyTopics.some((topic) => !topic.trim())}
+              // disabled={dailyTopics.some((topic) => !topic.trim())}
             >
               {isPosting ? "Posting..." : "Save & Post to LinkedIn"}
             </button>
@@ -149,10 +150,8 @@ function TopicForm({
           <button
             className="primary-button"
             onClick={onSave}
-            disabled={
-              dailyTopics.length === 0 ||
-              dailyTopics.some((topic) => !topic.trim())
-            }
+            disabled={isPosting || dailyTopics.some((topic) => !topic.trim())}
+            // disabled={dailyTopics.length === 0 || dailyTopics.some((topic) => !topic.trim()) }
           >
             Save & Post to LinkedIn
           </button>

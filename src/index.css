@@ -1,5 +1,13 @@
-
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  font-family: "Inter", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
 
 * {
   margin: 0;
@@ -7,21 +15,42 @@
   box-sizing: border-box;
 }
 
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: "Inter", sans-serif;
   min-width: 320px;
   min-height: 100vh;
+  font-family: "Inter", sans-serif;
+  background: #f6f7fb;
 }
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
+}
+
+button {
+  cursor: pointer;
 }
 
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+textarea:focus-visible {
   outline: 2px solid #9470ec;
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #d9ccff;
+  color: #292044;
+}
+
+#root {
+  min-height: 100vh;
 }
