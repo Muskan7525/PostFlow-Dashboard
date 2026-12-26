@@ -6,11 +6,14 @@ function ProgressBar({ completed, total }) {
     <section className="progress-section">
       <div className="section-heading">
         <div>
-          <h3>30 Days Progress</h3>
-          <p>Track your posting consistency</p>
+          <span className="section-eyebrow">YOUR JOURNEY</span>
+          <h3>30 Days Challenge</h3>
+          <p>Track your posting consistency.</p>
         </div>
 
-        <strong>{Math.round(percentage)}%</strong>
+        <div className="progress-number">
+          {Math.round(percentage)}%
+        </div>
       </div>
 
       <div

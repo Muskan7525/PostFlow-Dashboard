@@ -14,9 +14,10 @@ function TopicHistory({
   );
 
   return (
-    <section className="form-container history-section">
+    <section className="form-container">
       <div className="section-heading">
         <div>
+          <span className="section-eyebrow">CONTENT LIBRARY</span>
           <h3>Daily Topics History</h3>
           <p>Manage and review your saved content.</p>
         </div>
@@ -26,7 +27,7 @@ function TopicHistory({
       <div className="history-toolbar">
         <input
           type="search"
-          placeholder="Search topics..."
+          placeholder="🔍 Search topics..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
@@ -61,6 +62,7 @@ function TopicHistory({
                 <h3>{item.day}</h3>
                 <p>{item.date}</p>
               </div>
+
               <span className="topic-count">
                 {item.topics.length} Topics
               </span>
